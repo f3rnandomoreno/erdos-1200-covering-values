@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\title{Erd\H{o}s Problem 1200: exact values of $\mu(N)$ for $41\le N\le 64$}
+\author{Fernando Moreno Ruiz\thanks{The computations, proofs and text were produced by AI agents (Claude, Anthropic). Not checked by hand by a human mathematician. See Section~6.}}
+\date{22 December 2026, version 1}
+\begin{document}\maketitle
+
+\section{The quantity}
+Problem 1200 (Erd\H{o}s and Ruzsa) asks whether there is a constant $C$ such that for all large $x$ one can choose primes $p_1<\dots<p_k<x$ with $\sum 1/p_i<C$ and residues $a_i$ so that every integer $1\le n<x$ satisfies some congruence $n\equiv a_i\pmod{p_i}$ \cite{FC}. Following the working report of Erd\H{o}s Problem a Day \cite{report}, put
+\[
+\mu(N)=\min\Big\{\sum_{p\in P}\frac1p\ :\ P\subseteq\{p\le N\text{ prime}\},\ \text{some residues } a_p\ (p\in P)\text{ cover }[1,N]\Big\},
+\]
+with $\mu(N)=+\infty$ if no cover exists. The problem is equivalent to $\limsup_N\mu(N)<\infty$ \cite[\S2]{report}. The report computes $\mu(N)$ exactly for $N\le40$; the largest value there is $\mu(28)=1.422032936328\ldots$.
+
+\section{Result}
+\begin{theorem}\label{thm}
+For $41\le N\le64$ the values of $\mu(N)$ are those of Table~\ref{tab}. Each value is attained by the cover listed in Table~\ref{cov}.
+\end{theorem}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rlll}\toprule
+$N$ & $\mu(N)$ & primes $\le N$ not used & exact value\\\midrule
+41 & 1.364482528370 & $\{5, 19\}$ & \scriptsize $4369938619315/3202634352918$ \\
+42 & 1.373635846448 & $\{5, 23\}$ & \scriptsize $3634165811063/2645654465454$ \\
+43 & 1.140369921271 & $\{2\}$ & \scriptsize $7459593754902673/6541380665835015$ \\
+44 & 1.140369921271 & $\{2\}$ & \scriptsize $7459593754902673/6541380665835015$ \\
+45 & 1.297512778414 & $\{5, 7\}$ & \scriptsize $485001428708059/373793180904858$ \\
+46 & 1.387738342324 & $\{5, 19\}$ & \scriptsize $191109994983463/137713277175474$ \\
+47 & 1.161646517016 & $\{2\}$ & \scriptsize $357142287146260646/307444891294245705$ \\
+48 & 1.161646517016 & $\{2\}$ & \scriptsize $357142287146260646/307444891294245705$ \\
+49 & 1.161646517016 & $\{2\}$ & \scriptsize $357142287146260646/307444891294245705$ \\
+50 & 1.328313183682 & $\{3\}$ & \scriptsize $272255401574645509/204963260862830470$ \\
+51 & 1.328313183682 & $\{3\}$ & \scriptsize $272255401574645509/204963260862830470$ \\
+52 & 1.328313183682 & $\{3\}$ & \scriptsize $272255401574645509/204963260862830470$ \\
+53 & 1.312698349590 & $\{3, 29\}$ & \scriptsize $491721086753296333/374588028473448790$ \\
+54 & 1.347181108211 & $\{3\}$ & \scriptsize $14634499544319042447/10863052825730014910$ \\
+55 & 1.347181108211 & $\{3\}$ & \scriptsize $14634499544319042447/10863052825730014910$ \\
+56 & 1.412265449157 & $\{7, 11, 29\}$ & \scriptsize $20611080400556717/14594338771692810$ \\
+57 & 1.412265449157 & $\{7, 11, 29\}$ & \scriptsize $20611080400556717/14594338771692810$ \\
+58 & 1.446031682923 & $\{5, 29\}$ & \scriptsize $324999694329853703/224752817084069274$ \\
+59 & 1.364130260753 & $\{3\}$ & \scriptsize $874298525940553519283/640920116718070879690$ \\
+60 & 1.364130260753 & $\{3\}$ & \scriptsize $874298525940553519283/640920116718070879690$ \\
+61 & 1.213857036709 & $\{2\}$ & \scriptsize $71185663518687172418657/58644190679703485491635$ \\
+62 & 1.213857036709 & $\{2\}$ & \scriptsize $71185663518687172418657/58644190679703485491635$ \\
+63 & 1.213857036709 & $\{2\}$ & \scriptsize $71185663518687172418657/58644190679703485491635$ \\
+64 & 1.213857036709 & $\{2\}$ & \scriptsize $71185663518687172418657/58644190679703485491635$ \\
+\bottomrule\end{tabular}
+\caption{$\mu(N)$ for $41\le N\le64$. The optimal set $P$ consists of all primes up to $N$ except those listed.}\label{tab}
+\end{table}
+
+In particular $\mu(58)=1.446031682923\ldots$ is the largest value for $N\le64$; it exceeds every value up to $N=40$. The sequence is far from monotone: at $N=43,44$, at $N=47$--$49$ and at $N=61$--$64$ the cheapest cover does not use the prime $2$, and costs only $1.140\ldots$, $1.161\ldots$ and $1.213\ldots$ respectively. This does not decide Problem 1200. For each $N$ the optimal set $P$ is unique, since distinct sets of primes have distinct sums of reciprocals (the reduced denominator of $\sum_{p\in S}1/p$ is $\prod_{p\in S}p$); the residues need not be unique.
+
+\section{Covers and Jacobsthal's function}
+For an integer $m$ let $j(m)$ be Jacobsthal's function: the least $j$ such that every $j$ consecutive integers contain one coprime to $m$.
+
+\begin{lemma}\label{jac}
+A set $S$ of primes admits residues covering $[1,N]$ if and only if $j\big(\prod_{p\in S}p\big)\ge N+1$.
+\end{lemma}
+\begin{proof}
+If residues $a_p$ cover $[1,N]$, choose $x$ with $x\equiv-a_p\pmod p$ for every $p\in S$ (Chinese remainder theorem). Each of $x+1,\dots,x+N$ is divisible by some $p\in S$, so these $N$ consecutive integers contain none coprime to $m=\prod_{p\in S} p$, and $j(m)\ge N+1$. Conversely, if $y+1,\dots,y+N$ all share a prime factor with $m$, the residues $a_p\equiv-y\pmod p$ cover $[1,N]$.
+\end{proof}
+
+\begin{remark}
+For $S$ the set of odd primes up to the $k$-th prime $p_k$, $j(\prod S)=h(k)/2$, where $h(k)$ is Jacobsthal's function of the product of the first $k$ primes (OEIS A048670 \cite{A048670,Hagedorn}) and $j(2m)=2j(m)$ for odd $m$.\footnote{For odd $m$, $\gcd(z+2i,m)=\gcd(u+i,m)$ when $z\equiv2u\pmod m$, so the longest runs of consecutive odd integers and of consecutive integers, all sharing a factor with $m$, have the same length $j(m)-1$; a longest run of integers sharing a factor with $2m$ consists of such a run of odd integers together with the even integers around them, and has length $2j(m)-1$.} With $h(14)=90$, $h(15)=100$ and $h(18)=132$ this explains the covers without the prime $2$ at $N=43,44$ (odd primes up to $43$), $N=47$--$49$ (odd primes up to $47$) and $N=61$--$64$ (odd primes up to $61$, which cover intervals of length $65$). The table does not depend on these values: every cover in Table~\ref{cov} is checked directly. Our search program reproduces $h(k)/2$ for $12\le k\le16$: it finds a cover of length $h(k)/2-1$ and proves that none of length $h(k)/2$ exists.
+\end{remark}
+
+\section{Method}
+The cost of a cover depends only on the set $P$. Covering is upward closed: if $P$ covers $[1,N]$, so does every $P'\supseteq P$ (extra primes may take any residue).
+
+\begin{lemma}\label{max}
+Let $c$ be the cost of some cover of $[1,N]$. Then $\mu(N)=c$ if and only if no set $S$ of primes $\le N$ that is \emph{maximal below $c$}, meaning $\sum_{p\in S}1/p<c$ and $\sum_{p\in S}1/p+1/q\ge c$ for every prime $q\le N$ not in $S$, can cover $[1,N]$.
+\end{lemma}
+\begin{proof}
+Every set of cost $<c$ can be enlarged, one prime at a time, to a set maximal below $c$; apply upward closure.
+\end{proof}
+
+For each $N$ we (i) find a cover, (ii) list the sets maximal below its cost, and (iii) show that none of them covers. If one did, it would give a cheaper cover and we would start again with it. All costs are compared exactly, as integers $\sum_{p\in S}M/p$ with $M=\prod_{p\le N}p$.
+
+A set $S$ is excluded either by counting, as a residue class mod $p$ meets $[1,N]$ in at most $\lceil N/p\rceil$ integers, so $\sum_{p\in S}\lceil N/p\rceil<N$ rules $S$ out, or by an exhaustive search. The search keeps the set $U$ of uncovered integers and the primes without a residue. It takes the least $n\in U$. Some unassigned prime $p$ must satisfy $a_p\equiv n$, so it branches over these primes; once the branch with $a_p\equiv n$ has been explored, that residue is forbidden for $p$ in the remaining branches at this node. This loses no cover: given a cover that agrees with the residues assigned so far and avoids the residues forbidden so far, let $p$ be the first prime, in the order of the branches, whose class contains $n$; the cover is consistent with the branch for $p$, because the residues forbidden there are those of earlier primes at this node, which by the choice of $p$ do not contain $n$ in that cover, and the restrictions are undone when the search leaves the node. It prunes when $\sum_p\max_r|U\cap\{r\bmod p\}|<|U|$, the sum over unassigned primes and their allowed residues, since then even the best classes cannot cover $U$. Both steps lose no cover, so the search is exhaustive.
+
+Table~\ref{work} gives, for each $N$, the number of maximal sets and the total number of search nodes.
+
+\section{Checks}
+\begin{itemize}
+\item The same program reproduces all published values for $3\le N\le40$ \cite{report}. For $N=4,6,10$, where $\mu(N)=+\infty$, the exhaustive search shows that the set of all primes $\le N$ does not cover $[1,N]$.
+\item A separate script using only the Python standard library checks that each cover in Table~\ref{cov} covers $[1,N]$ and has the stated cost. It recomputes the sets maximal below that cost by brute force over all subsets of the primes $\le N$, a different method from the one used in the search, and writes them to the files in \texttt{maximal\_sets/}. Their numbers agree with those handled by the search (Table~\ref{work}).
+\item The search reproduces the Jacobsthal values $h(12),\dots,h(16)$ (Remark above).
+\item A second exact solver, written by a different agent without access to our code, assigns residues prime by prime (primes in increasing order), with the same counting bound and memoisation of states proved infeasible. It was validated against plain brute force over all residue tuples on 3\,400 random and boundary instances (no discrepancy) and against its own Python reimplementation. It finds every one of the $25\,894$ maximal sets listed for $3\le N\le64$ infeasible, in under one second in total. Without using our lists, it also enumerates all sets of primes $\le N$ of cost below $\mu(N)$, extracts the maximal ones and finds them all infeasible; this confirms each $\mu(N)$, $N\le64$, independently of our enumeration.
+\end{itemize}
+
+\section{How this was produced}
+All the work was done by AI agents (Claude Opus, Anthropic, in Claude Code). One agent wrote the search and the table. Another agent wrote an independent verifier without seeing that code. A third agent, acting as referee, examined the manuscript, code and data from scratch: it enumerated the maximal sets by its own method (they agree set by set with \texttt{maximal\_sets/}), proved them infeasible with its own solver, checked the covers, and asked for the clarifications made in this version. The human author chose to submit the work and did not check it by hand. Programs, data and logs: \url{https://github.com/f3rnandomoreno/erdos-1200-covering-values}.
+
+\appendix
+\section{Optimal covers}
+Each entry $a\,(p)$ means the class $n\equiv a\pmod p$.
+\begin{table}[h]\centering
+\begin{tabular}{rl}\toprule $N$ & cover\\\midrule
+41 & \scriptsize $1\,(2)\;1\,(3)\;4\,(7)\;8\,(11)\;12\,(13)\;2\,(17)\;3\,(23)\;24\,(29)\;6\,(31)\;14\,(37)\;20\,(41)$ \\
+42 & \scriptsize $1\,(2)\;2\,(3)\;2\,(7)\;1\,(11)\;10\,(13)\;6\,(17)\;4\,(19)\;18\,(29)\;22\,(31)\;24\,(37)\;28\,(41)$ \\
+43 & \scriptsize $1\,(3)\;1\,(5)\;2\,(7)\;5\,(11)\;3\,(13)\;15\,(17)\;14\,(19)\;12\,(23)\;17\,(29)\;8\,(31)\;18\,(37)\;20\,(41)\;24\,(43)$ \\
+44 & \scriptsize $1\,(3)\;1\,(5)\;2\,(7)\;5\,(11)\;3\,(13)\;15\,(17)\;14\,(19)\;12\,(23)\;17\,(29)\;8\,(31)\;18\,(37)\;20\,(41)\;24\,(43)$ \\
+45 & \scriptsize $1\,(2)\;2\,(3)\;1\,(11)\;10\,(13)\;6\,(17)\;4\,(19)\;16\,(23)\;18\,(29)\;22\,(31)\;24\,(37)\;28\,(41)\;30\,(43)$ \\
+46 & \scriptsize $1\,(2)\;2\,(3)\;4\,(7)\;1\,(11)\;10\,(13)\;6\,(17)\;16\,(23)\;22\,(29)\;24\,(31)\;28\,(37)\;30\,(41)\;42\,(43)$ \\
+47 & \scriptsize $1\,(3)\;1\,(5)\;2\,(7)\;5\,(11)\;3\,(13)\;15\,(17)\;14\,(19)\;12\,(23)\;18\,(29)\;8\,(31)\;17\,(37)\;20\,(41)\;24\,(43)\;45\,(47)$ \\
+48 & \scriptsize $1\,(3)\;1\,(5)\;2\,(7)\;5\,(11)\;3\,(13)\;15\,(17)\;14\,(19)\;12\,(23)\;18\,(29)\;17\,(31)\;8\,(37)\;20\,(41)\;24\,(43)\;39\,(47)$ \\
+49 & \scriptsize $1\,(3)\;1\,(5)\;2\,(7)\;5\,(11)\;3\,(13)\;15\,(17)\;14\,(19)\;12\,(23)\;18\,(29)\;17\,(31)\;8\,(37)\;20\,(41)\;24\,(43)\;39\,(47)$ \\
+50 & \scriptsize $1\,(2)\;2\,(5)\;6\,(7)\;5\,(11)\;1\,(13)\;10\,(17)\;8\,(19)\;4\,(23)\;18\,(29)\;24\,(31)\;26\,(37)\;28\,(41)\;30\,(43)\;36\,(47)$ \\
+51 & \scriptsize $1\,(2)\;2\,(5)\;6\,(7)\;5\,(11)\;1\,(13)\;10\,(17)\;8\,(19)\;4\,(23)\;18\,(29)\;24\,(31)\;26\,(37)\;28\,(41)\;30\,(43)\;36\,(47)$ \\
+52 & \scriptsize $1\,(2)\;2\,(5)\;6\,(7)\;5\,(11)\;1\,(13)\;10\,(17)\;8\,(19)\;4\,(23)\;18\,(29)\;24\,(31)\;26\,(37)\;28\,(41)\;30\,(43)\;36\,(47)$ \\
+53 & \scriptsize $1\,(2)\;2\,(5)\;6\,(7)\;5\,(11)\;1\,(13)\;10\,(17)\;8\,(19)\;4\,(23)\;18\,(31)\;24\,(37)\;26\,(41)\;28\,(43)\;30\,(47)\;36\,(53)$ \\
+54 & \scriptsize $1\,(2)\;2\,(5)\;6\,(7)\;5\,(11)\;1\,(13)\;10\,(17)\;8\,(19)\;4\,(23)\;25\,(29)\;18\,(31)\;24\,(37)\;26\,(41)\;28\,(43)\;30\,(47)\;36\,(53)$ \\
+55 & \scriptsize $1\,(2)\;2\,(5)\;6\,(7)\;5\,(11)\;1\,(13)\;10\,(17)\;8\,(19)\;4\,(23)\;25\,(29)\;18\,(31)\;24\,(37)\;26\,(41)\;28\,(43)\;30\,(47)\;36\,(53)$ \\
+56 & \scriptsize $1\,(2)\;2\,(3)\;4\,(5)\;3\,(13)\;12\,(17)\;10\,(19)\;6\,(23)\;18\,(31)\;22\,(37)\;28\,(41)\;30\,(43)\;36\,(47)\;40\,(53)$ \\
+57 & \scriptsize $1\,(2)\;2\,(3)\;4\,(5)\;3\,(13)\;12\,(17)\;10\,(19)\;6\,(23)\;18\,(31)\;22\,(37)\;28\,(41)\;30\,(43)\;36\,(47)\;40\,(53)$ \\
+58 & \scriptsize $1\,(2)\;2\,(3)\;4\,(7)\;8\,(11)\;10\,(13)\;6\,(17)\;16\,(19)\;12\,(23)\;22\,(31)\;24\,(37)\;28\,(41)\;34\,(43)\;42\,(47)\;48\,(53)$ \\
+59 & \scriptsize $1\,(2)\;2\,(5)\;2\,(7)\;4\,(11)\;11\,(13)\;6\,(17)\;8\,(19)\;10\,(23)\;14\,(29)\;18\,(31)\;20\,(37)\;28\,(41)\;34\,(43)\;36\,(47)\;38\,(53)\;54\,(59)$ \\
+60 & \scriptsize $1\,(2)\;3\,(5)\;5\,(7)\;2\,(11)\;4\,(13)\;16\,(17)\;6\,(19)\;14\,(23)\;10\,(29)\;20\,(31)\;22\,(37)\;32\,(41)\;34\,(43)\;36\,(47)\;42\,(53)\;52\,(59)$ \\
+61 & \scriptsize $1\,(3)\;2\,(5)\;3\,(7)\;0\,(11)\;10\,(13)\;9\,(17)\;16\,(19)\;18\,(23)\;21\,(29)\;8\,(31)\;14\,(37)\;15\,(41)\;5\,(43)\;6\,(47)\;20\,(53)\;29\,(59)\;30\,(61)$ \\
+62 & \scriptsize $1\,(3)\;2\,(5)\;3\,(7)\;0\,(11)\;10\,(13)\;9\,(17)\;16\,(19)\;18\,(23)\;21\,(29)\;8\,(31)\;14\,(37)\;15\,(41)\;5\,(43)\;6\,(47)\;20\,(53)\;29\,(59)\;30\,(61)$ \\
+63 & \scriptsize $2\,(3)\;3\,(5)\;4\,(7)\;1\,(11)\;11\,(13)\;10\,(17)\;17\,(19)\;19\,(23)\;22\,(29)\;9\,(31)\;15\,(37)\;16\,(41)\;6\,(43)\;7\,(47)\;21\,(53)\;30\,(59)\;31\,(61)$ \\
+64 & \scriptsize $1\,(3)\;2\,(5)\;0\,(7)\;7\,(11)\;11\,(13)\;9\,(17)\;1\,(19)\;15\,(23)\;1\,(29)\;23\,(31)\;8\,(37)\;3\,(41)\;5\,(43)\;6\,(47)\;33\,(53)\;36\,(59)\;41\,(61)$ \\
+\bottomrule\end{tabular}\caption{An optimal cover for each $N$.}\label{cov}\end{table}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rrrrr}\toprule $N$ & maximal sets & by counting & by search & nodes\\\midrule
+41 & 111 & 0 & 111 & 16713 \\
+42 & 114 & 0 & 114 & 96649 \\
+43 & 339 & 1 & 338 & 56537 \\
+44 & 339 & 1 & 338 & 55148 \\
+45 & 267 & 0 & 267 & 296461 \\
+46 & 189 & 0 & 189 & 87437 \\
+47 & 588 & 1 & 587 & 138582 \\
+48 & 588 & 1 & 587 & 230980 \\
+49 & 588 & 1 & 587 & 92486 \\
+50 & 447 & 0 & 447 & 1936663 \\
+51 & 447 & 0 & 447 & 120034 \\
+52 & 447 & 0 & 447 & 115822 \\
+53 & 850 & 0 & 850 & 5179152 \\
+54 & 777 & 0 & 777 & 770190 \\
+55 & 777 & 0 & 777 & 722536 \\
+56 & 607 & 0 & 607 & 9829182 \\
+57 & 607 & 0 & 607 & 606403 \\
+58 & 520 & 0 & 520 & 1074465 \\
+59 & 1367 & 0 & 1367 & 10594617 \\
+60 & 1367 & 0 & 1367 & 33715349 \\
+61 & 3449 & 0 & 3449 & 20785168 \\
+62 & 3449 & 0 & 3449 & 15802946 \\
+63 & 3449 & 0 & 3449 & 12367389 \\
+64 & 3449 & 0 & 3449 & 44618203 \\
+\bottomrule\end{tabular}
+\caption{Sets maximal below the optimum, how many were excluded by counting and by search, and search nodes summed over all rounds of the computation. The node counts depend on the starting cover found by an auxiliary solver with an 8-second limit, so they may differ between machines; the other columns do not.}\label{work}\end{table}
+
+\begin{thebibliography}{9}\small
+\bibitem{report} Erd\H{o}s Problem a Day, \emph{Erd\H{o}s problem \#1200 --- live check, exact finite computation, and wall}, working report, 27 July 2026, \url{https://erdosproblemaday.com/report/1200}.
+\bibitem{FC} Google DeepMind, Formal Conjectures, \texttt{ErdosProblems/1200.lean}, \url{https://github.com/google-deepmind/formal-conjectures}.
+\bibitem{A048670} OEIS Foundation, Sequence A048670, \url{https://oeis.org/A048670}.
+\bibitem{Hagedorn} T.~R.~Hagedorn, Computation of Jacobsthal's function $h(n)$ for $n<50$, \emph{Math. Comp.} 78 (2009) 1073--1087.
+\end{thebibliography}
+\end{document}
