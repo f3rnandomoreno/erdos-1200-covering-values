@@ -93,7 +93,7 @@ Table~\ref{work} gives, for each $N$, the number of maximal sets and the total n
 \end{itemize}
 
 \section{How this was produced}
-All the work was done by AI agents (Claude Opus, Anthropic, in Claude Code). One agent wrote the search and the table. Another agent wrote an independent verifier without seeing that code. A third agent, acting as referee, examined the manuscript, code and data from scratch: it enumerated the maximal sets by its own method (they agree set by set with \texttt{maximal\_sets/}), proved them infeasible with its own solver, checked the covers, and asked for the clarifications made in this version. The human author chose to submit the work and did not check it by hand. Programs, data and logs: \url{https://github.com/f3rnandomoreno/erdos-1200-covering-values}.
+All the work was done by AI agents (Claude Opus, Anthropic, in Claude Code). One agent wrote the search and the table. Another agent wrote an independent verifier without seeing that code. A third agent, acting as referee, examined the manuscript, code and data from scratch: it enumerated the maximal sets by its own method (they agree set by set with \texttt{maximal\_sets/}), proved them infeasible with its own solver, checked the covers, and asked for the clarifications made in this version. A further agent, reading the submission as the site's reviewer would, recomputed $\mu(N)$ for $N\le48$ by a direct branch and bound on the cost, without the reduction to maximal sets, and found the same values. The human author chose to submit the work and did not check it by hand. Programs, data and logs: \url{https://github.com/f3rnandomoreno/erdos-1200-covering-values}.
 
 \appendix
 \section{Optimal covers}

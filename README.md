@@ -39,6 +39,6 @@ python3 -I familia_propia.py ../maximal_sets .      # its own enumeration of all
 
 ## How this was produced
 
-All computations, code and text were produced by AI agents (Claude Opus, Anthropic, in Claude Code). A separate referee agent examined the manuscript, code and data from scratch with its own enumeration and solver, found no error and asked for clarifications, which this version includes. The human author, Fernando Moreno Ruiz, chose to publish and submit the work and did not check it by hand.
+All computations, code and text were produced by AI agents (Claude Opus, Anthropic, in Claude Code). A separate referee agent examined the manuscript, code and data from scratch with its own enumeration and solver, found no error and asked for clarifications, which this version includes. Another agent, reading the submission as the site's reviewer would, recomputed μ(N) for N ≤ 48 by a direct branch and bound on the cost and found the same values. The human author, Fernando Moreno Ruiz, chose to publish and submit the work and did not check it by hand.
 
 License: CC BY 4.0 for the text, MIT for the code.
